@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PathFinder Canada — University programs, compared plainly</title>
+<meta name="description" content="Compare Canadian university programs and career pathways: admission averages, deadlines and fees from official university pages. Built for Canadian high school students.">
+<style>
+  :root{
+    --bg:#faf8f3; --card:#ffffff; --ink:#1c2733; --sub:#5b6a78;
+    --line:#ddd8cc; --navy:#1e4066; --navy-bg:#e9eff6;
+    --green:#1e9e57; --yellow:#e0a400; --red:#d64541; --gray:#8a97a3;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg); color:var(--ink); line-height:1.55;
+       padding:20px 14px 44px; max-width:680px; margin:0 auto;}
+  h1,h2,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;}
+  section{margin-bottom:24px;}
+  h2{font-size:17px; margin-bottom:10px;}
+
+  /* Header */
+  .wordmark{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+            font-size:27px; font-weight:700; color:var(--navy); letter-spacing:.2px;}
+  .wordmark-rule{height:3px; width:54px; background:#b3392e; border-radius:2px; margin:8px 0 10px;}
+  .tagline{font-size:15px; color:#33424f; max-width:34em;}
+  .audience{font-size:12.5px; color:var(--sub); margin-top:6px;}
+
+  /* Entry chooser */
+  .entry-head{font-size:13px; font-weight:700; letter-spacing:.08em;
+              text-transform:uppercase; color:var(--sub); margin-bottom:9px;}
+  .opt{display:flex; align-items:center; justify-content:space-between; gap:10px;
+       width:100%; text-align:left; background:var(--card); border:1px solid var(--line);
+       border-radius:12px; padding:13px 15px; margin-bottom:9px; cursor:pointer;
+       font:inherit; color:inherit;}
+  .opt:hover{border-color:var(--navy);}
+  .opt .opt-name{font-size:16px; font-weight:700; display:block;}
+  .opt .opt-sub{font-size:13px; color:var(--sub); display:block; margin-top:1px;}
+  .opt .tag{font-size:11.5px; font-weight:700; color:var(--navy); background:var(--navy-bg);
+            border-radius:20px; padding:3px 10px; white-space:nowrap;}
+  .opt[disabled]{cursor:default; opacity:.55;}
+  .opt[disabled]:hover{border-color:var(--line);}
+  .opt[disabled] .tag{color:var(--sub); background:var(--bg);}
+
+  /* Report chrome */
+  .backlink{background:none; border:none; font:inherit; font-size:14px; font-weight:600;
+            color:var(--navy); cursor:pointer; padding:0; margin-bottom:14px;}
+  .report-title{font-size:21px; margin-bottom:2px;}
+  .report-lead{color:var(--sub); font-size:13px; margin-bottom:16px;}
+
+  /* Verdict box */
+  .verdict-box{background:var(--navy-bg); border:1px solid #c3d3e6; border-radius:12px; padding:14px 16px;}
+  .verdict-box .big{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+                    font-size:17px; font-weight:700; color:var(--navy); margin-bottom:8px;}
+  .verdict-box li{margin-left:18px; font-size:14px; margin-bottom:4px;}
+  .verdict-box li b{color:var(--navy);}
+
+  /* Average input */
+  .avg-box{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px;}
+  .avg-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .avg-row label{font-weight:600; font-size:15px;}
+  .avg-row input{width:90px; font-size:18px; padding:7px 10px; border:1px solid var(--line);
+                 border-radius:8px; text-align:center;}
+  .avg-row .unit{font-size:15px; color:var(--sub);}
+  .rule-note{font-size:12px; color:var(--sub); margin-top:9px;}
+  .legend{display:flex; gap:14px; font-size:12.5px; color:var(--sub); margin-top:8px; flex-wrap:wrap;}
+  .legend span{display:inline-flex; align-items:center; gap:5px;}
+
+  /* Signal dots */
+  .dot{display:inline-block; width:13px; height:13px; border-radius:50%;
+       background:var(--gray); flex:none; vertical-align:-1px;}
+  .dot.green{background:var(--green);} .dot.yellow{background:var(--yellow);}
+  .dot.red{background:var(--red);} .dot.gray{background:var(--gray);}
+
+  /* School cards */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+        padding:13px 15px; margin-bottom:10px;}
+  .card-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .card-head .school{font-size:16px; font-weight:700;}
+  .verdict{font-size:13px; font-weight:700;}
+  .verdict.green{color:var(--green);} .verdict.yellow{color:#b57f00;}
+  .verdict.red{color:var(--red);} .verdict.gray{color:var(--gray);}
+  .badge{font-size:11.5px; font-weight:700; color:#fff; background:var(--gray);
+         border-radius:20px; padding:2px 9px;}
+  .facts{display:flex; gap:16px; flex-wrap:wrap; margin-top:7px; font-size:13.5px;}
+  .facts .k{color:var(--sub); font-size:12px; display:block;}
+  .feature{font-size:13.5px; margin-top:7px;}
+  .small-note{font-size:11.5px; color:var(--sub); margin-top:4px;}
+  details{margin-top:9px; border-top:1px dashed var(--line); padding-top:8px;}
+  details summary{cursor:pointer; font-size:13px; color:var(--navy); font-weight:600;}
+  details .body{font-size:13px; color:#33424f; margin-top:6px;}
+  details .body p{margin-bottom:5px;}
+  details .body .k{font-weight:700; color:var(--ink);}
+
+  /* Timeline */
+  .timeline{border-left:3px solid #c3d3e6; margin-left:6px; padding-left:18px;}
+  .tl-item{position:relative; margin-bottom:14px;}
+  .tl-item::before{content:""; position:absolute; left:-25.5px; top:5px;
+    width:11px; height:11px; border-radius:50%; background:var(--navy);
+    border:2px solid #fff; box-shadow:0 0 0 1px #c3d3e6;}
+  .tl-date{font-weight:700; font-size:14.5px; color:var(--navy);}
+  .tl-schools{font-size:14px;}
+  .tl-note{font-size:12.5px; color:var(--sub);}
+
+  /* Job pathway */
+  .job{background:var(--card); border:1px solid var(--line); border-radius:12px;
+       padding:14px 15px; margin-bottom:12px;}
+  .path{display:flex; align-items:flex-start; gap:6px; flex-wrap:wrap; font-size:13px; margin-top:4px;}
+  .step{background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:4px 9px;}
+  .step .step-k{display:block; font-size:11px; font-weight:700; color:var(--sub);
+                letter-spacing:.05em; text-transform:uppercase;}
+  .arrow{color:var(--sub); padding-top:12px;}
+  .path-note{font-size:13px; margin-top:9px;}
+  .job-details{font-size:13px; color:#33424f; margin-top:8px;}
+  .job-details li{margin-left:18px; margin-bottom:4px;}
+  .connect-head{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+                font-size:18px; font-weight:700; margin:26px 0 4px;}
+  .connect-sub{font-size:13.5px; color:#33424f; margin-bottom:14px;}
+
+  .footer{font-size:12px; color:var(--sub); border-top:1px solid var(--line);
+          padding-top:12px; margin-top:8px;}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME VIEW ================= -->
+<div id="view-home">
+  <header>
+    <div class="wordmark">PathFinder Canada</div>
+    <div class="wordmark-rule"></div>
+    <p class="tagline">Two ways in: pick the major you want to study, or the job you want to end up in — and get one clear report. Admission averages, deadlines and fees, taken from official university pages.</p>
+    <p class="audience">Built for Canadian high school students · First release: Criminology · Fall 2027 cycle</p>
+  </header>
+
+  <section style="margin-top:24px;">
+    <div class="entry-head">I know my major</div>
+    <button class="opt" onclick="showMajor('criminology')">
+      <span><span class="opt-name">Criminology</span>
+      <span class="opt-sub">8 universities compared — averages, deadlines, fees</span></span>
+      <span class="tag">View report</span>
+    </button>
+    <button class="opt" disabled>
+      <span><span class="opt-name">Nursing</span>
+      <span class="opt-sub">Not yet researched</span></span>
+      <span class="tag">Coming soon</span>
+    </button>
+    <button class="opt" disabled>
+      <span><span class="opt-name">Computer Science</span>
+      <span class="opt-sub">Not yet researched</span></span>
+      <span class="tag">Coming soon</span>
+    </button>
+    <button class="opt" disabled>
+      <span><span class="opt-name">Business</span>
+      <span class="opt-sub">Not yet researched</span></span>
+      <span class="tag">Coming soon</span>
+    </button>
+    <button class="opt" disabled>
+      <span><span class="opt-name">Psychology</span>
+      <span class="opt-sub">Not yet researched</span></span>
+      <span class="tag">Coming soon</span>
+    </button>
+  </section>
+
+  <section>
+    <div class="entry-head">I know my dream job</div>
+    <button class="opt" onclick="showJob('police')">
+      <span><span class="opt-name">Police Officer</span>
+      <span class="opt-sub">No degree required — police training is the gate</span></span>
+      <span class="tag">View pathway</span>
+    </button>
+    <button class="opt" onclick="showJob('detective')">
+      <span><span class="opt-name">Detective</span>
+      <span class="opt-sub">A direction inside a police career, not an entry job</span></span>
+      <span class="tag">View pathway</span>
+    </button>
+    <button class="opt" onclick="showJob('prosecutor')">
+      <span><span class="opt-name">Crown Prosecutor</span>
+      <span class="opt-sub">A law path — JD and bar admission first</span></span>
+      <span class="tag">View pathway</span>
+    </button>
+    <button class="opt" onclick="showJob('probation')">
+      <span><span class="opt-name">Probation Officer</span>
+      <span class="opt-sub">A social-science degree is the qualification itself</span></span>
+      <span class="tag">View pathway</span>
+    </button>
+    <button class="opt" disabled>
+      <span><span class="opt-name">Doctor</span>
+      <span class="opt-sub">Not yet researched</span></span>
+      <span class="tag">Coming soon</span>
+    </button>
+    <button class="opt" disabled>
+      <span><span class="opt-name">Teacher</span>
+      <span class="opt-sub">Not yet researched</span></span>
+      <span class="tag">Coming soon</span>
+    </button>
+  </section>
+</div>
+
+<!-- ================= REPORT VIEW ================= -->
+<div id="view-report" style="display:none;">
+  <button class="backlink" onclick="showHome()">&#8592; All options</button>
+  <div id="report-content"></div>
+</div>
+
+<p class="footer">PathFinder Canada (working title). Reports are a simple comparison against official university and government pages — meeting a published minimum does not guarantee admission, and cutoffs change every year. Figures verified for the Fall 2027 cycle.</p>
+
+<script>
+/* ==================== DATA ====================
+   Only facts verified on official university / government pages.
+   Anything not confirmed is written as "Not available yet" — never guessed.
+   To add a major later: add an object to MAJORS (and jobs that point to it). */
+
+var MAJORS = {
+  criminology: {
+    id: "criminology",
+    name: "Criminology",
+    audienceLine: "Nova Scotia Grade 12 · domestic student · Fall 2027 cycle",
+    top3: {
+      basis: "88",
+      title: "The short answer — top 3 at an 88% average: University of Ottawa · York University · Simon Fraser University",
+      picks: [
+        { school: "University of Ottawa",
+          why: "An 88 average sits 13 points above the 75% faculty minimum, and the French Immersion stream carries straight on for students already in immersion." },
+        { school: "York University",
+          why: "Publishes its Nova Scotia requirements province by province, so the target is the clearest of the eight — and offers only need to be maintained at a final 80%." },
+        { school: "Simon Fraser University",
+          why: "One of the oldest and largest criminology schools in Canada. Note: its January 31 deadline is the earliest of the eight." }
+      ]
+    },
+    feesNote: "The OUAC base fee of $156 covers 3 program choices; each additional choice is $50. Schools outside OUAC (SFU, UAlberta) use separate fee systems.",
+    schools: [
+      {
+        id: "ottawa", name: "University of Ottawa",
+        rule: { type: "min", value: 75 }, badge: null,
+        facts: [
+          ["Minimum average", "75% (Faculty of Social Sciences)"],
+          ["Deadline", "Jan 15, 2027 (OUAC equal consideration)"],
+          ["Fee", "Included in OUAC base fee"]
+        ],
+        feature: "French Immersion stream available · one of the world's largest criminology departments",
+        note: null,
+        details: [
+          ["Program", "Honours BSocSc in Criminology, Faculty of Social Sciences. Offered in English and French."],
+          ["Required courses", "English or Français (senior level). No other specified prerequisites published."],
+          ["How to apply", "Through OUAC. The final deadline for out-of-province applicants is not available yet; Jan 15, 2027 is the equal-consideration date."],
+          ["Good to know", "French Immersion stream is officially listed for this program. In third year, students choose a Course, Field Placement (CGPA 6.0+) or Research (CGPA 7.0+) concentration. The Walls to Bridges courses bring students and incarcerated learners together, and the Ottawa location means federal institutions nearby."],
+          ["Tuition (domestic, per year)", "Not available yet"]
+        ]
+      },
+      {
+        id: "carleton", name: "Carleton University",
+        rule: { type: "min", value: 70 }, badge: null,
+        facts: [
+          ["Minimum average", "70% (general university minimum)"],
+          ["Deadline", "Jan 15, 2027 (OUAC equal consideration) · general Jun 1, 2027"],
+          ["Fee", "Included in OUAC base fee"]
+        ],
+        feature: "Ottawa — federal and justice institutions nearby · field placement available",
+        note: "Lights use the general 70% minimum — Carleton does not publish a criminology-specific cutoff, and the university notes the program cutoff may be higher than the general minimum.",
+        details: [
+          ["Program", "BA (Honours) Criminology and Criminal Justice, Institute of Criminology and Criminal Justice."],
+          ["Required courses", "No program-specific prerequisites published — admission is assessed on the high school diploma and Grade 12 academic average."],
+          ["How to apply", "Through OUAC. The general deadline for applicants whose transcripts are issued in Canada or the US is Jun 1, 2027."],
+          ["Good to know", "Three concentrations: Law, Sociology, and Mind and Behaviour (Psychology). Field placements have included the Crown Attorney's Office."],
+          ["Tuition (domestic, per year)", "Not available yet"]
+        ]
+      },
+      {
+        id: "york", name: "York University",
+        rule: { type: "range", lo: 80, hi: 85 }, badge: null,
+        facts: [
+          ["Published range", "Considered from low-80s · offers maintained at 80%"],
+          ["Deadline", "Mar 24, 2027 (out-of-province)"],
+          ["Fee", "Included in OUAC base fee"]
+        ],
+        feature: "Publishes Nova Scotia requirements by province · large Toronto program",
+        note: null,
+        details: [
+          ["Program", "Criminology, BA (Honours). OUAC code YFZ."],
+          ["Required courses (Nova Scotia)", "Nova Scotia high school diploma + English 12 + 4 additional Grade 12 academic courses."],
+          ["How to apply", "Through OUAC. Offers must be maintained at a final average of 80%. Programs may close early once they fill."],
+          ["Good to know", "One of the few universities that spells out requirements province by province on the official program page, so a Nova Scotia student can check their own courses directly."],
+          ["Tuition (domestic, per year)", "Not available yet"]
+        ]
+      },
+      {
+        id: "tmu", name: "Toronto Metropolitan University (TMU)",
+        rule: { type: "range", lo: 75, hi: 80 }, badge: null,
+        facts: [
+          ["Published range", "75–80% (minimum 70%)"],
+          ["Deadline", "Jan 15, 2027 (OUAC equal consideration)"],
+          ["Fee", "Included in OUAC base fee"]
+        ],
+        feature: "Grades-only admission · 5-year co-op option",
+        note: null,
+        details: [
+          ["Program", "BA (Honours) Criminology, Faculty of Arts."],
+          ["Required courses", "Grade 12 English, minimum 70%. No other specified subjects published."],
+          ["How to apply", "Through OUAC. The university's own final deadline is not available yet."],
+          ["Good to know", "Admission is grades-only — no supplementary application. A 5-year co-op option is offered, and the campus is in downtown Toronto."],
+          ["Tuition (domestic, per year)", "Not available yet"]
+        ]
+      },
+      {
+        id: "laurier", name: "Wilfrid Laurier University",
+        rule: { type: "min", value: 75 }, badge: null,
+        facts: [
+          ["Published average", "Mid-70s · English 60%"],
+          ["Deadline", "Jan 15, 2027 (OUAC equal consideration)"],
+          ["Fee", "Included in OUAC base fee"]
+        ],
+        feature: "Small Brantford campus · combined Criminology/Policing option",
+        note: null,
+        details: [
+          ["Program", "Criminology (BA), Brantford campus. On OUAC you apply by choosing Criminology as your subject of major interest."],
+          ["Required courses", "An English minimum of 60% is the key published requirement. Nova Scotia course-equivalency details are not available yet."],
+          ["How to apply", "Through OUAC. The university's own final deadline is not available yet."],
+          ["Good to know", "A small-campus environment, a combined BA in Criminology/Policing, and a block-transfer pathway for college diploma holders."],
+          ["Tuition (domestic, per year)", "Not available yet"]
+        ]
+      },
+      {
+        id: "uoft", name: "University of Toronto",
+        rule: null, badge: "Different pathway",
+        facts: [
+          ["Entry", "No direct entry from high school"],
+          ["Deadline", "Jan 15, 2027 (OUAC equal consideration)"],
+          ["Fee", "Included in OUAC base fee"]
+        ],
+        feature: "Enter Social Sciences first, then compete for the major after first year",
+        note: null,
+        details: [
+          ["Program", "Criminology and Sociolegal Studies Major, Faculty of Arts & Science."],
+          ["How entry works", "From high school you apply to the Social Sciences stream of Arts & Science. After completing 4.0 credits you apply to the major — it is a limited-enrolment program, and entry requires a minimum 70% average in the required courses. The standard can change each year."],
+          ["Required courses", "The Social Sciences stream requirements (Grade 12 academic courses including English). There are no criminology-specific high school prerequisites — first-year university grades decide."],
+          ["How to apply", "Through OUAC."],
+          ["Good to know", "The big name comes with a structural risk: if first-year grades fall short, you cannot claim the criminology major."],
+          ["Tuition (domestic, per year)", "Not available yet"]
+        ]
+      },
+      {
+        id: "ualberta", name: "University of Alberta",
+        rule: { type: "comp", lo: 88, hi: 92 }, badge: null,
+        facts: [
+          ["Competitive average", "High 80s – low 90s"],
+          ["Deadline", "Mar 1, 2027"],
+          ["Fee", "Not available yet"]
+        ],
+        feature: "The most competitive of the eight · Field Placement Stream",
+        note: null,
+        details: [
+          ["Program", "BA in Criminology, Faculty of Arts. Limited enrolment; students must maintain a GPA of 2.7 in the program."],
+          ["Required courses", "Published in Alberta course names: English Language Arts 30-1 plus four courses from Groups A/B/C. Nova Scotia equivalents are not available yet."],
+          ["How to apply", "Directly through the university's own application portal — separate from OUAC. The application fee is not available yet."],
+          ["Good to know", "Recent high school admission averages for this program have run in the high 80s to low 90s — the highest range of the eight. A Field Placement Stream is offered."],
+          ["Tuition (domestic, per year)", "Not available yet"]
+        ]
+      },
+      {
+        id: "sfu", name: "Simon Fraser University",
+        rule: null, badge: "Competitive average not published",
+        facts: [
+          ["Minimum average", "Competitive average not published"],
+          ["Deadline", "Jan 31, 2027 (documents Feb 7, 2027)"],
+          ["Fee", "$84.25 via EducationPlannerBC (domestic)"]
+        ],
+        feature: "One of Canada's oldest and largest criminology schools · publishes a Nova Scotia-specific requirements page",
+        note: "SFU does not publish a competitive average, so this card is not judged numerically. Check the requirements in the details below.",
+        details: [
+          ["Program", "Criminology (BA), Faculty of Arts and Social Sciences, Burnaby campus."],
+          ["Required courses (Nova Scotia page)", "A minimum of 5 approved Grade 12 courses including English 12, with English at a minimum of 70%. Admission reviews both Grade 11 and Grade 12."],
+          ["How to apply", "Through EducationPlannerBC — a completely separate system from OUAC, so you need a second account and profile. That profile can be reused for other BC universities."],
+          ["Tuition (domestic, per year)", "Not available yet"]
+        ]
+      }
+    ],
+    timeline: [
+      { date: "Jan 15, 2027",
+        schools: "University of Ottawa · Carleton University · Toronto Metropolitan University · Wilfrid Laurier University · University of Toronto",
+        note: "OUAC equal-consideration date — the safe target for all five." },
+      { date: "Jan 31, 2027",
+        schools: "Simon Fraser University",
+        note: "Application deadline; documents are due Feb 7, 2027. The earliest deadline of the eight." },
+      { date: "Mar 1, 2027",
+        schools: "University of Alberta",
+        note: "Date as published on the university's official page." },
+      { date: "Mar 24, 2027",
+        schools: "York University",
+        note: "Out-of-province high school deadline. Programs may close earlier if they fill." },
+      { date: "Jun 1, 2027",
+        schools: "Carleton University (general deadline)",
+        note: "For applicants whose transcripts are issued in Canada or the US. Equal consideration is Jan 15." },
+      { date: "Not available yet",
+        schools: "uOttawa final out-of-province deadline · TMU final deadline · Laurier final deadline",
+        note: "Not confirmed on official pages — plan around the equal-consideration dates above." }
+    ]
+  }
+};
+
+var JOBS = {
+  police: {
+    id: "police", name: "Police Officer", major: "criminology",
+    timelineNote: "About 1–2 years after high school, counting the hiring process and training — the fastest route to front-line work of the four.",
+    steps: [
+      ["High school", "Diploma · English 12 · driver's licence"],
+      ["Degree", "Not required — criminology adds competitiveness"],
+      ["Training", "RCMP Depot 26 weeks / HRP Police Science 38 weeks"],
+      ["The job", "Police Officer — front-line work can start around age 20"]
+    ],
+    note: "A university degree is an option here, not a gate. Reference wage: Job Bank median for Nova Scotia is $50.00/hr.",
+    details: [
+      "Two main hiring routes in Nova Scotia: the RCMP (federal — also the local police across most of the province) and Halifax Regional Police.",
+      "RCMP basics: Canadian citizen or permanent resident, Canadian high school diploma, unrestricted Canadian driver's licence, fluent English or French, plus fitness, vision, hearing, medical and security screening. Recruits train 26 weeks at Depot in Regina and must accept a posting anywhere in Canada.",
+      "HRP basics: Grade 12, citizenship or permanent residency, Nova Scotia Class 5 licence, no unpardoned criminal record. Its own Police Science Program runs 38 weeks with $10,000 tuition.",
+      "Criminology, psychology or sociology degrees are not required, but they are a competitive asset — and bilingual (French) applicants have a real edge with the RCMP."
+    ]
+  },
+  detective: {
+    id: "detective", name: "Detective / Investigator", major: "criminology",
+    timelineNote: "Several years of patrol work come first — realistically, investigations work arrives in the late 20s to 30s.",
+    steps: [
+      ["High school", "Same as Police Officer"],
+      ["Degree", "Criminology is the most directly useful"],
+      ["Training", "Police training first, then in-service investigative courses"],
+      ["The job", "Years of patrol experience → internal selection into investigations"]
+    ],
+    note: "Detective is not a job you can apply to from outside — it is a direction inside a police career. Wanting to be a detective really means: become a police officer and build toward investigations.",
+    details: [
+      "There is no separate detective licence or exam. Investigation units (for example HRP's Criminal Investigations Division, or RCMP major-crime and federal units) are staffed from serving officers through internal postings and interviews.",
+      "What gets you there: years of patrol experience, a record of solid file work, and in-service courses in interviewing, evidence and digital forensics after placement.",
+      "This is where a criminology degree works most directly — crime theory, criminal procedure and research methods are a real asset in unit selection. Psychology and digital/computer skills are also in demand in modern investigative work.",
+      "The minimum years of experience differ by force and unit and are not published as one standard number."
+    ]
+  },
+  prosecutor: {
+    id: "prosecutor", name: "Crown Prosecutor", major: "criminology",
+    timelineNote: "About 9–10 years after high school — the longest route of the four, but it ends with a law licence that stands on its own.",
+    steps: [
+      ["High school", "English · writing and argument"],
+      ["Degree", "Any major — GPA and LSAT are what count"],
+      ["Qualification", "Law school (JD, 3 years) + articling + bar admission"],
+      ["The job", "Criminal-law experience → Crown Attorney, NS Public Prosecution Service"]
+    ],
+    note: "Prosecutors are lawyers first. A criminology degree does not lead to this job by itself — law school does.",
+    details: [
+      "In Nova Scotia, Crown Attorneys work for the Public Prosecution Service (PPS). Official postings require practising membership in the Nova Scotia Barristers' Society (or eligibility for it) plus at least 1 year of criminal prosecution or related criminal-law experience.",
+      "The gate is law: an undergraduate degree and LSAT for law school admission, a 3-year JD, then articling and bar admission in Nova Scotia.",
+      "No undergraduate major is prescribed for law school. Criminology is good preparation and a way to test your interest in the justice system, but admission turns on grades and the LSAT, not the major.",
+      "Salary figures for NS Crown Attorneys follow the provincial prosecutors' (NSCAA) scale; a verified public figure is not available yet."
+    ]
+  },
+  probation: {
+    id: "probation", name: "Probation Officer", major: "criminology",
+    timelineNote: "About 4 years — finish the degree and you can apply. The shortest route of the four among jobs that require a degree.",
+    steps: [
+      ["High school", "Academic average built on English 12"],
+      ["Degree", "Bachelor's in criminology or a related social science (required)"],
+      ["Qualification", "No separate licence — employer training after hiring"],
+      ["The job", "NS Correctional Services / federal CSC"]
+    ],
+    note: "Of the four jobs, this is the one where a criminology degree is the qualification itself — it is named in the official job requirements. Reference wage: Job Bank median for Nova Scotia is $40.84/hr.",
+    details: [
+      "Employers: Nova Scotia Correctional Services (community corrections — Probation Officer) and the Correctional Service of Canada (federal — Parole Officer).",
+      "Job Bank (NOC 41311) states the employment requirement plainly: a bachelor's degree in social work, criminology, psychology, sociology or a related social science. Some positions may ask for a master's. It is not a licensed occupation.",
+      "The work: supervising people on probation or parole, writing court reports, assessing risk, and connecting clients to rehabilitation programs.",
+      "French is an asset for federal CSC hiring. Writing matters — reports are a large part of the job, so English grades carry real weight."
+    ]
+  }
+};
+</script>
+
+<script>
+/* ==================== LOGIC ==================== */
+
+var LABELS = { green: "Safe", yellow: "Match", red: "Reach" };
+var currentMajor = null;
+
+/* Signal-light rules — identical to the verified simple report:
+   min:   avg >= min+5 Safe · >= min Match · below Reach
+   range: compared against the TOP of the published range (same shape)
+   comp:  inside the competitive range = Reach · >= top Match · >= top+5 Safe */
+function judge(avg, rule) {
+  if (!rule) return null;
+  if (rule.type === "min") {
+    if (avg >= rule.value + 5) return "green";
+    if (avg >= rule.value) return "yellow";
+    return "red";
+  }
+  if (rule.type === "range") {
+    if (avg >= rule.hi + 5) return "green";
+    if (avg >= rule.lo) return "yellow";
+    return "red";
+  }
+  if (rule.type === "comp") {
+    if (avg >= rule.hi + 5) return "green";
+    if (avg >= rule.hi) return "yellow";
+    return "red";
+  }
+  return null;
+}
+
+function computeVerdicts(avg, schools) {
+  var out = {};
+  for (var i = 0; i < schools.length; i++) {
+    out[schools[i].id] = schools[i].rule ? judge(avg, schools[i].rule) : null;
+  }
+  return out;
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function factHtml(f) {
+  return '<div><span class="k">' + esc(f[0]) + "</span>" + esc(f[1]) + "</div>";
+}
+
+function detailHtml(d) {
+  return '<p><span class="k">' + esc(d[0]) + "</span> " + esc(d[1]) + "</p>";
+}
+
+function cardHtml(s) {
+  var h = '<div class="card" id="card-' + s.id + '">';
+  h += '<div class="card-head">';
+  h += '<span class="dot gray" id="dot-' + s.id + '"></span>';
+  h += '<span class="school">' + esc(s.name) + "</span>";
+  if (s.rule) {
+    h += '<span class="verdict gray" id="verdict-' + s.id + '"></span>';
+  }
+  if (s.badge) {
+    h += '<span class="badge">' + esc(s.badge) + "</span>";
+  }
+  h += "</div>";
+  h += '<div class="facts">' + s.facts.map(factHtml).join("") + "</div>";
+  h += '<p class="feature">' + esc(s.feature) + "</p>";
+  if (s.note) h += '<p class="small-note">Note: ' + esc(s.note) + "</p>";
+  h += "<details><summary>Details</summary><div class=\"body\">";
+  h += s.details.map(detailHtml).join("");
+  h += "</div></details></div>";
+  return h;
+}
+
+function renderMajor(m) {
+  var h = "";
+  /* 1. Verdict box */
+  h += '<section class="verdict-box"><div class="big">' + esc(m.top3.title) + "</div><ul>";
+  for (var i = 0; i < m.top3.picks.length; i++) {
+    h += "<li><b>" + esc(m.top3.picks[i].school) + "</b> — " + esc(m.top3.picks[i].why) + "</li>";
+  }
+  h += "</ul></section>";
+  /* 2. Average input + signal lights */
+  h += '<section class="avg-box"><div class="avg-row">';
+  h += '<label for="myAvg">Your Grade 12 average</label>';
+  h += '<input type="number" id="myAvg" value="' + esc(m.top3.basis) + '" min="0" max="100" step="0.1" inputmode="decimal" oninput="applyAvg()">';
+  h += '<span class="unit">%</span></div>';
+  h += '<div class="legend">'
+     + '<span><span class="dot green"></span>Safe</span>'
+     + '<span><span class="dot yellow"></span>Match</span>'
+     + '<span><span class="dot red"></span>Reach</span>'
+     + '<span><span class="dot gray"></span>Not judged numerically</span></div>';
+  h += '<p class="rule-note">How the lights work — 5 or more points above the published minimum: Safe. At or above the minimum, but less than 5 points above: Match. Below the minimum, or inside a competitive range: Reach. Programs that publish a range (for example 75–80%) are compared against the top of the range. This is a simple comparison against official published figures — it does not guarantee admission.</p>';
+  h += "</section>";
+  /* 3. School cards */
+  h += "<section><h2>All " + m.schools.length + " universities</h2>";
+  h += m.schools.map(cardHtml).join("");
+  h += '<p class="small-note">' + esc(m.feesNote) + "</p></section>";
+  /* 4. Deadline timeline */
+  h += "<section><h2>Deadline timeline — Fall 2027</h2><div class=\"timeline\">";
+  for (var j = 0; j < m.timeline.length; j++) {
+    var t = m.timeline[j];
+    h += '<div class="tl-item"><div class="tl-date">' + esc(t.date) + "</div>"
+       + '<div class="tl-schools">' + esc(t.schools) + "</div>"
+       + '<div class="tl-note">' + esc(t.note) + "</div></div>";
+  }
+  h += "</div></section>";
+  return h;
+}
+
+function renderMajorReport(majorId) {
+  var m = MAJORS[majorId];
+  return '<h1 class="report-title">' + esc(m.name) + " — university report</h1>"
+       + '<p class="report-lead">' + esc(m.audienceLine) + "</p>"
+       + renderMajor(m);
+}
+
+function renderJobReport(jobId) {
+  var j = JOBS[jobId];
+  var m = MAJORS[j.major];
+  var h = '<h1 class="report-title">' + esc(j.name) + " — the backwards pathway</h1>";
+  h += '<p class="report-lead">Start from the job, then walk back: the qualification, the degree, and what to take in high school.</p>';
+  h += '<div class="job"><div class="path">';
+  for (var i = 0; i < j.steps.length; i++) {
+    if (i > 0) h += '<span class="arrow">&#8594;</span>';
+    h += '<span class="step"><span class="step-k">' + esc(j.steps[i][0]) + "</span>" + esc(j.steps[i][1]) + "</span>";
+  }
+  h += "</div>";
+  h += '<p class="path-note">' + esc(j.note) + "</p>";
+  h += '<p class="path-note"><b>How long:</b> ' + esc(j.timelineNote) + "</p>";
+  h += '<ul class="job-details">';
+  for (var k = 0; k < j.details.length; k++) {
+    h += "<li>" + esc(j.details[k]) + "</li>";
+  }
+  h += "</ul></div>";
+  h += '<h2 class="connect-head">The connected major: ' + esc(m.name) + "</h2>";
+  h += '<p class="connect-sub">This job connects to the ' + esc(m.name) + " report below — the same averages, deadlines and fees, from official university pages.</p>";
+  h += renderMajor(m);
+  return h;
+}
+
+function setReport(html, majorId) {
+  currentMajor = MAJORS[majorId];
+  document.getElementById("view-home").style.display = "none";
+  document.getElementById("view-report").style.display = "block";
+  document.getElementById("report-content").innerHTML = html;
+  applyAvg();
+  window.scrollTo(0, 0);
+}
+
+function showMajor(majorId) { setReport(renderMajorReport(majorId), majorId); }
+function showJob(jobId) { setReport(renderJobReport(jobId), JOBS[jobId].major); }
+
+function showHome() {
+  document.getElementById("view-report").style.display = "none";
+  document.getElementById("view-home").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+function applyAvg() {
+  var input = document.getElementById("myAvg");
+  if (!input || !currentMajor) return;
+  var avg = parseFloat(input.value);
+  var verdicts = computeVerdicts(avg, currentMajor.schools);
+  for (var i = 0; i < currentMajor.schools.length; i++) {
+    var s = currentMajor.schools[i];
+    if (!s.rule) continue;
+    var dot = document.getElementById("dot-" + s.id);
+    var verdict = document.getElementById("verdict-" + s.id);
+    if (!dot || !verdict) continue;
+    if (isNaN(avg)) {
+      dot.className = "dot gray";
+      verdict.className = "verdict gray";
+      verdict.textContent = "";
+      continue;
+    }
+    var r = verdicts[s.id];
+    if (r) {
+      dot.className = "dot " + r;
+      verdict.className = "verdict " + r;
+      verdict.textContent = LABELS[r];
+    }
+  }
+}
+</script>
+</body>
+</html>
