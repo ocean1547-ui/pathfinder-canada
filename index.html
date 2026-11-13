@@ -117,92 +117,113 @@
                 font-size:18px; font-weight:700; margin:26px 0 4px;}
   .connect-sub{font-size:13.5px; color:#33424f; margin-bottom:14px;}
 
+  .topbar{display:flex; gap:8px; justify-content:flex-end; margin-bottom:16px;}
+  .topbtn{font:inherit; font-size:13px; font-weight:600; color:var(--navy);
+          background:var(--card); border:1px solid var(--line); border-radius:999px;
+          padding:6px 14px; cursor:pointer;}
+  .topbtn:hover{border-color:var(--navy);}
+  .print-head{display:none;}
+  @media print{
+    body{padding:0; max-width:none; background:#fff;}
+    .topbar,.backlink,#ns-back-pill{display:none !important;}
+    .print-head{display:block; margin-bottom:14px; border-bottom:2px solid var(--navy);
+                padding-bottom:8px; font-size:13px; color:var(--sub);}
+    .print-head .ph-title{font-family:Georgia,serif; font-size:19px; font-weight:700;
+                color:var(--navy); display:block; margin-bottom:2px;}
+    .card,.job,.verdict-box,.avg-box{break-inside:avoid;}
+  }
   .footer{font-size:12px; color:var(--sub); border-top:1px solid var(--line);
           padding-top:12px; margin-top:8px;}
 </style>
 </head>
 <body>
 
+<div class="topbar">
+  <button id="btn-lang" class="topbtn" onclick="toggleLang()">한국어로 보기</button>
+  <button id="btn-pdf" class="topbtn" style="display:none" onclick="window.print()">&#10515; Save as PDF</button>
+</div>
+
 <!-- ================= HOME VIEW ================= -->
 <div id="view-home">
   <header>
     <div class="wordmark">PathFinder Canada</div>
     <div class="wordmark-rule"></div>
-    <p class="tagline">Two ways in: pick the major you want to study, or the job you want to end up in — and get one clear report. Admission averages, deadlines and fees, taken from official university pages.</p>
-    <p class="audience">Built for Canadian high school students · First release: Criminology · Fall 2027 cycle</p>
+    <p class="tagline" data-ko="두 가지 입구: 공부하고 싶은 전공, 또는 되고 싶은 직업 — 하나를 고르면 명확한 리포트 하나를 드립니다. 입학 평균, 마감일, 수수료는 대학 공식 페이지에서 가져왔습니다.">Two ways in: pick the major you want to study, or the job you want to end up in — and get one clear report. Admission averages, deadlines and fees, taken from official university pages.</p>
+    <p class="audience" data-ko="캐나다 고등학생을 위해 만들었습니다 · 첫 출시: 범죄학 · 2027년 가을 입학 기준">Built for Canadian high school students · First release: Criminology · Fall 2027 cycle</p>
   </header>
 
   <section style="margin-top:24px;">
-    <div class="entry-head">I know my major</div>
+    <div class="entry-head" data-ko="전공을 정했어요">I know my major</div>
     <button class="opt" onclick="showMajor('criminology')">
-      <span><span class="opt-name">Criminology</span>
-      <span class="opt-sub">8 universities compared — averages, deadlines, fees</span></span>
-      <span class="tag">View report</span>
+      <span><span class="opt-name" data-ko="범죄학">Criminology</span>
+      <span class="opt-sub" data-ko="8개 대학 비교 — 평균, 마감일, 수수료">8 universities compared — averages, deadlines, fees</span></span>
+      <span class="tag" data-ko="리포트 보기">View report</span>
     </button>
     <button class="opt" disabled>
-      <span><span class="opt-name">Nursing</span>
-      <span class="opt-sub">Not yet researched</span></span>
-      <span class="tag">Coming soon</span>
+      <span><span class="opt-name" data-ko="간호학">Nursing</span>
+      <span class="opt-sub" data-ko="아직 조사 전">Not yet researched</span></span>
+      <span class="tag" data-ko="준비 중">Coming soon</span>
     </button>
     <button class="opt" disabled>
-      <span><span class="opt-name">Computer Science</span>
-      <span class="opt-sub">Not yet researched</span></span>
-      <span class="tag">Coming soon</span>
+      <span><span class="opt-name" data-ko="컴퓨터 과학">Computer Science</span>
+      <span class="opt-sub" data-ko="아직 조사 전">Not yet researched</span></span>
+      <span class="tag" data-ko="준비 중">Coming soon</span>
     </button>
     <button class="opt" disabled>
-      <span><span class="opt-name">Business</span>
-      <span class="opt-sub">Not yet researched</span></span>
-      <span class="tag">Coming soon</span>
+      <span><span class="opt-name" data-ko="경영학">Business</span>
+      <span class="opt-sub" data-ko="아직 조사 전">Not yet researched</span></span>
+      <span class="tag" data-ko="준비 중">Coming soon</span>
     </button>
     <button class="opt" disabled>
-      <span><span class="opt-name">Psychology</span>
-      <span class="opt-sub">Not yet researched</span></span>
-      <span class="tag">Coming soon</span>
+      <span><span class="opt-name" data-ko="심리학">Psychology</span>
+      <span class="opt-sub" data-ko="아직 조사 전">Not yet researched</span></span>
+      <span class="tag" data-ko="준비 중">Coming soon</span>
     </button>
   </section>
 
   <section>
-    <div class="entry-head">I know my dream job</div>
+    <div class="entry-head" data-ko="되고 싶은 직업이 있어요">I know my dream job</div>
     <button class="opt" onclick="showJob('police')">
-      <span><span class="opt-name">Police Officer</span>
-      <span class="opt-sub">No degree required — police training is the gate</span></span>
-      <span class="tag">View pathway</span>
+      <span><span class="opt-name" data-ko="경찰관">Police Officer</span>
+      <span class="opt-sub" data-ko="학위 필수 아님 — 경찰 훈련이 관문입니다">No degree required — police training is the gate</span></span>
+      <span class="tag" data-ko="경로 보기">View pathway</span>
     </button>
     <button class="opt" onclick="showJob('detective')">
-      <span><span class="opt-name">Detective</span>
-      <span class="opt-sub">A direction inside a police career, not an entry job</span></span>
-      <span class="tag">View pathway</span>
+      <span><span class="opt-name" data-ko="형사">Detective</span>
+      <span class="opt-sub" data-ko="입문 직업이 아니라 경찰 경력 안에서의 방향입니다">A direction inside a police career, not an entry job</span></span>
+      <span class="tag" data-ko="경로 보기">View pathway</span>
     </button>
     <button class="opt" onclick="showJob('prosecutor')">
-      <span><span class="opt-name">Crown Prosecutor</span>
-      <span class="opt-sub">A law path — JD and bar admission first</span></span>
-      <span class="tag">View pathway</span>
+      <span><span class="opt-name" data-ko="검사">Crown Prosecutor</span>
+      <span class="opt-sub" data-ko="법조인의 길 — JD와 변호사 자격이 먼저입니다">A law path — JD and bar admission first</span></span>
+      <span class="tag" data-ko="경로 보기">View pathway</span>
     </button>
     <button class="opt" onclick="showJob('probation')">
-      <span><span class="opt-name">Probation Officer</span>
-      <span class="opt-sub">A social-science degree is the qualification itself</span></span>
-      <span class="tag">View pathway</span>
+      <span><span class="opt-name" data-ko="보호관찰관">Probation Officer</span>
+      <span class="opt-sub" data-ko="사회과학 학위 자체가 자격입니다">A social-science degree is the qualification itself</span></span>
+      <span class="tag" data-ko="경로 보기">View pathway</span>
     </button>
     <button class="opt" disabled>
-      <span><span class="opt-name">Doctor</span>
-      <span class="opt-sub">Not yet researched</span></span>
-      <span class="tag">Coming soon</span>
+      <span><span class="opt-name" data-ko="의사">Doctor</span>
+      <span class="opt-sub" data-ko="아직 조사 전">Not yet researched</span></span>
+      <span class="tag" data-ko="준비 중">Coming soon</span>
     </button>
     <button class="opt" disabled>
-      <span><span class="opt-name">Teacher</span>
-      <span class="opt-sub">Not yet researched</span></span>
-      <span class="tag">Coming soon</span>
+      <span><span class="opt-name" data-ko="교사">Teacher</span>
+      <span class="opt-sub" data-ko="아직 조사 전">Not yet researched</span></span>
+      <span class="tag" data-ko="준비 중">Coming soon</span>
     </button>
   </section>
 </div>
 
 <!-- ================= REPORT VIEW ================= -->
 <div id="view-report" style="display:none;">
-  <button class="backlink" onclick="showHome()">&#8592; All options</button>
+  <div class="print-head"><span class="ph-title">PathFinder Canada</span><span id="print-date"></span></div>
+  <button class="backlink" onclick="showHome()" data-ko="&#8592; 전체 목록">&#8592; All options</button>
   <div id="report-content"></div>
 </div>
 
-<p class="footer">PathFinder Canada (working title). Reports are a simple comparison against official university and government pages — meeting a published minimum does not guarantee admission, and cutoffs change every year. Figures verified for the Fall 2027 cycle.</p>
+<p class="footer" data-ko="PathFinder Canada (가제). 리포트는 대학·정부 공식 페이지와의 단순 비교입니다 — 공개 최소 기준을 충족해도 합격을 보장하지 않으며, 컷오프는 해마다 달라집니다. 수치는 2027년 가을 입학 기준으로 확인했습니다.">PathFinder Canada (working title). Reports are a simple comparison against official university and government pages — meeting a published minimum does not guarantee admission, and cutoffs change every year. Figures verified for the Fall 2027 cycle.</p>
 
 <script>
 /* ==================== DATA ====================
@@ -469,6 +490,216 @@ var JOBS = {
 };
 </script>
 
+
+<script>
+/* ==================== I18N (EN / KO) ====================
+   tr() looks a source string up in PF_KO; unmapped strings stay English.
+   Static home texts carry data-ko attributes and are swapped in place. */
+var PF_KO = {
+ "Criminology": "범죄학",
+ "Nova Scotia Grade 12 · domestic student · Fall 2027 cycle": "노바스코샤 12학년 · 국내 학생 · 2027년 가을 입학 기준",
+ "The short answer — top 3 at an 88% average: University of Ottawa · York University · Simon Fraser University": "짧은 답 — 평균 88% 기준 상위 3곳: University of Ottawa · York University · Simon Fraser University",
+ "An 88 average sits 13 points above the 75% faculty minimum, and the French Immersion stream carries straight on for students already in immersion.": "평균 88%는 학부 최소 기준 75%보다 13점 높고, 프랑스어 이머전을 해 온 학생은 이머전 과정을 그대로 이어갈 수 있습니다.",
+ "Publishes its Nova Scotia requirements province by province, so the target is the clearest of the eight — and offers only need to be maintained at a final 80%.": "주(州)별로 노바스코샤 요건을 따로 공개해 여덟 곳 중 목표가 가장 명확하고, 합격 후에는 최종 평균 80%만 유지하면 됩니다.",
+ "One of the oldest and largest criminology schools in Canada. Note: its January 31 deadline is the earliest of the eight.": "캐나다에서 가장 오래되고 큰 범죄학 스쿨 중 하나입니다. 단, 1월 31일 마감은 여덟 곳 중 가장 빠릅니다.",
+ "The OUAC base fee of $156 covers 3 program choices; each additional choice is $50. Schools outside OUAC (SFU, UAlberta) use separate fee systems.": "OUAC 기본 수수료 $156으로 전공 3개까지 지원할 수 있고, 추가 선택은 개당 $50입니다. OUAC 밖의 학교(SFU, UAlberta)는 별도 수수료 체계를 씁니다.",
+ "Minimum average": "최소 평균",
+ "75% (Faculty of Social Sciences)": "75% (사회과학부 기준)",
+ "Deadline": "마감일",
+ "Jan 15, 2027 (OUAC equal consideration)": "2027년 1월 15일 (OUAC 동등 심사 기준일)",
+ "Fee": "수수료",
+ "Included in OUAC base fee": "OUAC 기본 수수료에 포함",
+ "French Immersion stream available · one of the world's largest criminology departments": "프랑스어 이머전 과정 있음 · 세계 최대 규모의 범죄학과 중 하나",
+ "Program": "프로그램",
+ "Honours BSocSc in Criminology, Faculty of Social Sciences. Offered in English and French.": "범죄학 우등 사회과학 학사(BSocSc), 사회과학부. 영어·프랑스어로 제공됩니다.",
+ "Required courses": "필수 과목",
+ "English or Français (senior level). No other specified prerequisites published.": "영어 또는 프랑스어(고급 과정). 그 외 지정된 필수 과목은 공개돼 있지 않습니다.",
+ "How to apply": "지원 방법",
+ "Through OUAC. The final deadline for out-of-province applicants is not available yet; Jan 15, 2027 is the equal-consideration date.": "OUAC로 지원합니다. 타주 지원자의 최종 마감일은 아직 공개되지 않았고, 2027년 1월 15일이 동등 심사 기준일입니다.",
+ "Good to know": "참고",
+ "French Immersion stream is officially listed for this program. In third year, students choose a Course, Field Placement (CGPA 6.0+) or Research (CGPA 7.0+) concentration. The Walls to Bridges courses bring students and incarcerated learners together, and the Ottawa location means federal institutions nearby.": "프랑스어 이머전 과정이 이 프로그램에 공식 등재돼 있습니다. 3학년에는 교과 과정, 현장 실습(CGPA 6.0 이상), 연구(CGPA 7.0 이상) 중 집중 과정을 선택합니다. Walls to Bridges 수업은 학생과 수감 중인 학습자가 함께 공부하고, 오타와라는 위치 덕에 연방 기관이 가깝습니다.",
+ "Tuition (domestic, per year)": "등록금 (국내 학생, 연)",
+ "Not available yet": "아직 공개 안 됨",
+ "70% (general university minimum)": "70% (대학 전체 최소 기준)",
+ "Jan 15, 2027 (OUAC equal consideration) · general Jun 1, 2027": "2027년 1월 15일 (OUAC 동등 심사) · 일반 마감 2027년 6월 1일",
+ "Ottawa — federal and justice institutions nearby · field placement available": "오타와 — 연방·사법 기관이 가까움 · 현장 실습 가능",
+ "Lights use the general 70% minimum — Carleton does not publish a criminology-specific cutoff, and the university notes the program cutoff may be higher than the general minimum.": "신호등은 대학 전체 최소 기준 70%를 사용합니다 — Carleton은 범죄학과만의 컷오프를 공개하지 않으며, 프로그램 컷오프가 전체 최소 기준보다 높을 수 있다고 대학이 밝히고 있습니다.",
+ "BA (Honours) Criminology and Criminal Justice, Institute of Criminology and Criminal Justice.": "범죄학·형사사법 우등 문학사(BA), 범죄학·형사사법 연구소 소속.",
+ "No program-specific prerequisites published — admission is assessed on the high school diploma and Grade 12 academic average.": "프로그램별 필수 과목은 공개돼 있지 않습니다 — 고등학교 졸업장과 12학년 학업 평균으로 심사합니다.",
+ "Through OUAC. The general deadline for applicants whose transcripts are issued in Canada or the US is Jun 1, 2027.": "OUAC로 지원합니다. 성적표가 캐나다 또는 미국에서 발급되는 지원자의 일반 마감일은 2027년 6월 1일입니다.",
+ "Three concentrations: Law, Sociology, and Mind and Behaviour (Psychology). Field placements have included the Crown Attorney's Office.": "집중 과정 3개: 법학, 사회학, 마음과 행동(심리학). 현장 실습처에는 검찰청(Crown Attorney's Office)이 포함된 바 있습니다.",
+ "Published range": "공개된 범위",
+ "Considered from low-80s · offers maintained at 80%": "80%대 초반부터 심사 · 합격 후 최종 80% 유지",
+ "Mar 24, 2027 (out-of-province)": "2027년 3월 24일 (타주 지원자)",
+ "Publishes Nova Scotia requirements by province · large Toronto program": "노바스코샤 요건을 주별로 공개 · 토론토의 대형 프로그램",
+ "Criminology, BA (Honours). OUAC code YFZ.": "범죄학 우등 문학사(BA). OUAC 코드 YFZ.",
+ "Required courses (Nova Scotia)": "필수 과목 (노바스코샤)",
+ "Nova Scotia high school diploma + English 12 + 4 additional Grade 12 academic courses.": "노바스코샤 고교 졸업장 + 영어 12 + 12학년 학업 과목 4개 추가.",
+ "Through OUAC. Offers must be maintained at a final average of 80%. Programs may close early once they fill.": "OUAC로 지원합니다. 합격은 최종 평균 80%를 유지해야 확정됩니다. 프로그램이 차면 조기 마감될 수 있습니다.",
+ "One of the few universities that spells out requirements province by province on the official program page, so a Nova Scotia student can check their own courses directly.": "공식 프로그램 페이지에 주별로 요건을 명시하는 드문 대학이라, 노바스코샤 학생이 자기 과목을 직접 대조할 수 있습니다.",
+ "75–80% (minimum 70%)": "75–80% (최소 70%)",
+ "Grades-only admission · 5-year co-op option": "성적만으로 심사 · 5년 코업(인턴십) 과정 선택 가능",
+ "BA (Honours) Criminology, Faculty of Arts.": "범죄학 우등 문학사(BA), 문리대학.",
+ "Grade 12 English, minimum 70%. No other specified subjects published.": "12학년 영어 최소 70%. 그 외 지정 과목은 공개돼 있지 않습니다.",
+ "Through OUAC. The university's own final deadline is not available yet.": "OUAC로 지원합니다. 대학 자체 최종 마감일은 아직 공개되지 않았습니다.",
+ "Admission is grades-only — no supplementary application. A 5-year co-op option is offered, and the campus is in downtown Toronto.": "성적만으로 심사합니다 — 추가 지원서가 없습니다. 5년 코업 과정을 선택할 수 있고, 캠퍼스는 토론토 도심에 있습니다.",
+ "Published average": "공개된 평균",
+ "Mid-70s · English 60%": "70%대 중반 · 영어 60%",
+ "Small Brantford campus · combined Criminology/Policing option": "작은 규모의 브랜트퍼드 캠퍼스 · 범죄학/경찰학 결합 과정",
+ "Criminology (BA), Brantford campus. On OUAC you apply by choosing Criminology as your subject of major interest.": "범죄학(문학사), 브랜트퍼드 캠퍼스. OUAC에서는 관심 전공으로 범죄학을 선택해 지원합니다.",
+ "An English minimum of 60% is the key published requirement. Nova Scotia course-equivalency details are not available yet.": "영어 최소 60%가 핵심 공개 요건입니다. 노바스코샤 과목 대응표는 아직 공개되지 않았습니다.",
+ "A small-campus environment, a combined BA in Criminology/Policing, and a block-transfer pathway for college diploma holders.": "작은 캠퍼스 환경, 범죄학/경찰학 결합 문학사, 전문대 졸업자를 위한 블록 편입 경로가 있습니다.",
+ "Different pathway": "진입 경로가 다름",
+ "Entry": "진입",
+ "No direct entry from high school": "고등학교에서 바로 진입 불가",
+ "Enter Social Sciences first, then compete for the major after first year": "사회과학으로 먼저 입학한 뒤 1학년을 마치고 전공 진입 경쟁",
+ "Criminology and Sociolegal Studies Major, Faculty of Arts & Science.": "범죄학·사회법학 전공, 문리대학.",
+ "How entry works": "진입 방식",
+ "From high school you apply to the Social Sciences stream of Arts & Science. After completing 4.0 credits you apply to the major — it is a limited-enrolment program, and entry requires a minimum 70% average in the required courses. The standard can change each year.": "고등학교에서는 문리대학 사회과학 스트림으로 지원합니다. 4.0학점을 이수한 뒤 전공에 지원하는데, 정원 제한 프로그램이라 필수 과목 평균 최소 70%가 필요합니다. 기준은 해마다 달라질 수 있습니다.",
+ "The Social Sciences stream requirements (Grade 12 academic courses including English). There are no criminology-specific high school prerequisites — first-year university grades decide.": "사회과학 스트림 요건(영어를 포함한 12학년 학업 과목). 범죄학과만의 고교 필수 과목은 없습니다 — 1학년 대학 성적이 결정합니다.",
+ "Through OUAC.": "OUAC로 지원합니다.",
+ "The big name comes with a structural risk: if first-year grades fall short, you cannot claim the criminology major.": "이름값은 크지만 구조적 위험이 있습니다: 1학년 성적이 모자라면 범죄학 전공을 선택할 수 없습니다.",
+ "Competitive average": "경쟁 평균",
+ "High 80s – low 90s": "80%대 후반 – 90%대 초반",
+ "Mar 1, 2027": "2027년 3월 1일",
+ "The most competitive of the eight · Field Placement Stream": "여덟 곳 중 가장 경쟁이 치열 · 현장 실습 스트림",
+ "BA in Criminology, Faculty of Arts. Limited enrolment; students must maintain a GPA of 2.7 in the program.": "범죄학 문학사(BA), 문리대학. 정원 제한이며, 프로그램에서 GPA 2.7을 유지해야 합니다.",
+ "Published in Alberta course names: English Language Arts 30-1 plus four courses from Groups A/B/C. Nova Scotia equivalents are not available yet.": "앨버타 과목명으로 공개돼 있습니다: 영어(ELA) 30-1 + A/B/C 그룹 과목 4개. 노바스코샤 대응 과목은 아직 공개되지 않았습니다.",
+ "Directly through the university's own application portal — separate from OUAC. The application fee is not available yet.": "대학 자체 지원 포털로 직접 지원합니다 — OUAC와 별개입니다. 지원 수수료는 아직 공개되지 않았습니다.",
+ "Recent high school admission averages for this program have run in the high 80s to low 90s — the highest range of the eight. A Field Placement Stream is offered.": "이 프로그램의 최근 고교 입학 평균은 80%대 후반에서 90%대 초반으로, 여덟 곳 중 가장 높은 구간입니다. 현장 실습 스트림이 있습니다.",
+ "Competitive average not published": "경쟁 평균 미공개",
+ "Jan 31, 2027 (documents Feb 7, 2027)": "2027년 1월 31일 (서류 마감 2027년 2월 7일)",
+ "$84.25 via EducationPlannerBC (domestic)": "EducationPlannerBC 수수료 $84.25 (국내 학생)",
+ "One of Canada's oldest and largest criminology schools · publishes a Nova Scotia-specific requirements page": "캐나다에서 가장 오래되고 큰 범죄학 스쿨 중 하나 · 노바스코샤 전용 요건 페이지 공개",
+ "SFU does not publish a competitive average, so this card is not judged numerically. Check the requirements in the details below.": "SFU는 경쟁 평균을 공개하지 않아 이 카드는 숫자로 판정하지 않습니다. 아래 상세에서 요건을 확인하세요.",
+ "Criminology (BA), Faculty of Arts and Social Sciences, Burnaby campus.": "범죄학(문학사), 인문사회과학부, 버나비 캠퍼스.",
+ "Required courses (Nova Scotia page)": "필수 과목 (노바스코샤 페이지)",
+ "A minimum of 5 approved Grade 12 courses including English 12, with English at a minimum of 70%. Admission reviews both Grade 11 and Grade 12.": "영어 12를 포함해 승인된 12학년 과목 최소 5개, 영어는 최소 70%. 심사는 11학년과 12학년을 모두 봅니다.",
+ "Through EducationPlannerBC — a completely separate system from OUAC, so you need a second account and profile. That profile can be reused for other BC universities.": "EducationPlannerBC로 지원합니다 — OUAC와 완전히 별개인 시스템이라 두 번째 계정과 프로필이 필요합니다. 그 프로필은 다른 BC 대학에도 재사용할 수 있습니다.",
+ "Jan 15, 2027": "2027년 1월 15일",
+ "OUAC equal-consideration date — the safe target for all five.": "OUAC 동등 심사 기준일 — 다섯 곳 모두의 안전한 목표일입니다.",
+ "Jan 31, 2027": "2027년 1월 31일",
+ "Application deadline; documents are due Feb 7, 2027. The earliest deadline of the eight.": "지원 마감일이며 서류는 2027년 2월 7일까지입니다. 여덟 곳 중 가장 빠른 마감입니다.",
+ "Date as published on the university's official page.": "대학 공식 페이지에 공개된 날짜입니다.",
+ "Mar 24, 2027": "2027년 3월 24일",
+ "Out-of-province high school deadline. Programs may close earlier if they fill.": "타주 고교생 마감일입니다. 프로그램이 차면 더 일찍 마감될 수 있습니다.",
+ "Jun 1, 2027": "2027년 6월 1일",
+ "Carleton University (general deadline)": "Carleton University (일반 마감)",
+ "For applicants whose transcripts are issued in Canada or the US. Equal consideration is Jan 15.": "성적표가 캐나다 또는 미국에서 발급되는 지원자 대상입니다. 동등 심사는 1월 15일입니다.",
+ "uOttawa final out-of-province deadline · TMU final deadline · Laurier final deadline": "uOttawa 타주 최종 마감 · TMU 최종 마감 · Laurier 최종 마감",
+ "Not confirmed on official pages — plan around the equal-consideration dates above.": "공식 페이지에서 확인되지 않았습니다 — 위의 동등 심사 기준일로 계획을 잡으세요.",
+ "Police Officer": "경찰관",
+ "About 1–2 years after high school, counting the hiring process and training — the fastest route to front-line work of the four.": "채용 절차와 훈련까지 포함해 고등학교 졸업 후 약 1–2년 — 네 직업 중 현장 업무까지 가장 빠른 길입니다.",
+ "High school": "고등학교",
+ "Diploma · English 12 · driver's licence": "졸업장 · 영어 12 · 운전면허",
+ "Degree": "학위",
+ "Not required — criminology adds competitiveness": "필수 아님 — 범죄학 학위는 경쟁력을 더해 줍니다",
+ "Training": "훈련",
+ "RCMP Depot 26 weeks / HRP Police Science 38 weeks": "RCMP 기동대 훈련소 26주 / HRP 경찰과학 과정 38주",
+ "The job": "직업",
+ "Police Officer — front-line work can start around age 20": "경찰관 — 20세 무렵부터 현장 업무 시작 가능",
+ "A university degree is an option here, not a gate. Reference wage: Job Bank median for Nova Scotia is $50.00/hr.": "여기서 대학 학위는 관문이 아니라 선택입니다. 참고 임금: Job Bank 기준 노바스코샤 중간값 시급 $50.00입니다.",
+ "Two main hiring routes in Nova Scotia: the RCMP (federal — also the local police across most of the province) and Halifax Regional Police.": "노바스코샤의 주요 채용 경로는 둘입니다: RCMP(연방 — 주 대부분 지역의 지역 경찰 역할도 함)와 핼리팩스 지역경찰(HRP).",
+ "RCMP basics: Canadian citizen or permanent resident, Canadian high school diploma, unrestricted Canadian driver's licence, fluent English or French, plus fitness, vision, hearing, medical and security screening. Recruits train 26 weeks at Depot in Regina and must accept a posting anywhere in Canada.": "RCMP 기본 요건: 캐나다 시민 또는 영주권자, 캐나다 고교 졸업장, 제한 없는 캐나다 운전면허, 유창한 영어 또는 프랑스어, 그리고 체력·시력·청력·의학·신원 심사. 신병은 리자이나 기동대 훈련소에서 26주 훈련받고 캐나다 어디로든 발령을 받아들여야 합니다.",
+ "HRP basics: Grade 12, citizenship or permanent residency, Nova Scotia Class 5 licence, no unpardoned criminal record. Its own Police Science Program runs 38 weeks with $10,000 tuition.": "HRP 기본 요건: 12학년 졸업, 시민권 또는 영주권, 노바스코샤 5종 면허, 사면되지 않은 범죄 기록이 없을 것. 자체 경찰과학 과정은 38주이며 등록금은 $10,000입니다.",
+ "Criminology, psychology or sociology degrees are not required, but they are a competitive asset — and bilingual (French) applicants have a real edge with the RCMP.": "범죄학·심리학·사회학 학위가 필수는 아니지만 경쟁력이 되고, 프랑스어 가능자는 RCMP에서 실제로 유리합니다.",
+ "Detective / Investigator": "형사 · 수사관",
+ "Several years of patrol work come first — realistically, investigations work arrives in the late 20s to 30s.": "먼저 수년간의 순찰 근무가 옵니다 — 현실적으로 수사 업무는 20대 후반에서 30대에 시작합니다.",
+ "Same as Police Officer": "경찰관과 동일",
+ "Criminology is the most directly useful": "범죄학이 가장 직접적으로 도움이 됩니다",
+ "Police training first, then in-service investigative courses": "경찰 훈련 먼저, 이후 현직 수사 교육 과정",
+ "Years of patrol experience → internal selection into investigations": "수년의 순찰 경력 → 내부 선발로 수사 부서 배치",
+ "Detective is not a job you can apply to from outside — it is a direction inside a police career. Wanting to be a detective really means: become a police officer and build toward investigations.": "형사는 밖에서 지원할 수 있는 직업이 아닙니다 — 경찰 경력 안에서의 방향입니다. 형사가 되고 싶다는 건 결국 경찰관이 되어 수사를 향해 경력을 쌓는다는 뜻입니다.",
+ "There is no separate detective licence or exam. Investigation units (for example HRP's Criminal Investigations Division, or RCMP major-crime and federal units) are staffed from serving officers through internal postings and interviews.": "형사 자격증이나 별도 시험은 없습니다. 수사 부서(예: HRP 형사수사대, RCMP 중대범죄·연방 수사 부서)는 내부 공고와 면접으로 현직 경찰 중에서 선발합니다.",
+ "What gets you there: years of patrol experience, a record of solid file work, and in-service courses in interviewing, evidence and digital forensics after placement.": "필요한 것: 수년의 순찰 경력, 탄탄한 사건 처리 기록, 배치 후 면담·증거·디지털 포렌식 같은 현직 교육 이수.",
+ "This is where a criminology degree works most directly — crime theory, criminal procedure and research methods are a real asset in unit selection. Psychology and digital/computer skills are also in demand in modern investigative work.": "범죄학 학위가 가장 직접적으로 일하는 자리입니다 — 범죄 이론, 형사 절차, 연구 방법이 부서 선발에서 실제 자산이 됩니다. 심리학과 디지털·컴퓨터 역량도 현대 수사에서 수요가 큽니다.",
+ "The minimum years of experience differ by force and unit and are not published as one standard number.": "필요한 최소 경력 연수는 경찰 조직과 부서마다 다르고 하나의 표준 숫자로 공개돼 있지 않습니다.",
+ "Crown Prosecutor": "검사 (크라운 검사)",
+ "About 9–10 years after high school — the longest route of the four, but it ends with a law licence that stands on its own.": "고등학교 졸업 후 약 9–10년 — 네 직업 중 가장 긴 길이지만, 끝에 서는 변호사 자격은 그 자체로 독립적입니다.",
+ "English · writing and argument": "영어 · 글쓰기와 논증",
+ "Any major — GPA and LSAT are what count": "전공 무관 — GPA와 LSAT이 결정합니다",
+ "Qualification": "자격",
+ "Law school (JD, 3 years) + articling + bar admission": "로스쿨(JD, 3년) + 수습 + 변호사 자격 취득",
+ "Criminal-law experience → Crown Attorney, NS Public Prosecution Service": "형사법 경력 → 크라운 검사, 노바스코샤 검찰청",
+ "Prosecutors are lawyers first. A criminology degree does not lead to this job by itself — law school does.": "검사는 변호사가 먼저입니다. 범죄학 학위만으로는 이 직업에 닿지 않습니다 — 로스쿨이 길입니다.",
+ "In Nova Scotia, Crown Attorneys work for the Public Prosecution Service (PPS). Official postings require practising membership in the Nova Scotia Barristers' Society (or eligibility for it) plus at least 1 year of criminal prosecution or related criminal-law experience.": "노바스코샤에서 크라운 검사는 검찰청(PPS) 소속입니다. 공식 채용 공고는 노바스코샤 변호사협회 실무 회원 자격(또는 취득 가능)과 형사 기소 또는 관련 형사법 경력 1년 이상을 요구합니다.",
+ "The gate is law: an undergraduate degree and LSAT for law school admission, a 3-year JD, then articling and bar admission in Nova Scotia.": "관문은 법입니다: 로스쿨 입학을 위한 학부 학위와 LSAT, 3년 JD, 이후 수습과 노바스코샤 변호사 자격 취득.",
+ "No undergraduate major is prescribed for law school. Criminology is good preparation and a way to test your interest in the justice system, but admission turns on grades and the LSAT, not the major.": "로스쿨이 지정한 학부 전공은 없습니다. 범죄학은 좋은 준비이자 사법 시스템에 대한 관심을 시험하는 방법이지만, 입학은 전공이 아니라 성적과 LSAT으로 결정됩니다.",
+ "Salary figures for NS Crown Attorneys follow the provincial prosecutors' (NSCAA) scale; a verified public figure is not available yet.": "NS 크라운 검사의 급여는 주 검찰(NSCAA) 급여표를 따릅니다. 확인된 공개 수치는 아직 없습니다.",
+ "Probation Officer": "보호관찰관",
+ "About 4 years — finish the degree and you can apply. The shortest route of the four among jobs that require a degree.": "약 4년 — 학위를 마치면 지원할 수 있습니다. 학위가 필요한 네 직업 중 가장 짧은 길입니다.",
+ "Academic average built on English 12": "영어 12를 중심으로 한 학업 평균",
+ "Bachelor's in criminology or a related social science (required)": "범죄학 또는 관련 사회과학 학사 (필수)",
+ "No separate licence — employer training after hiring": "별도 자격증 없음 — 채용 후 기관 교육",
+ "NS Correctional Services / federal CSC": "노바스코샤 교정청 / 연방 교정청(CSC)",
+ "Of the four jobs, this is the one where a criminology degree is the qualification itself — it is named in the official job requirements. Reference wage: Job Bank median for Nova Scotia is $40.84/hr.": "네 직업 중 범죄학 학위 자체가 자격이 되는 유일한 직업입니다 — 공식 채용 요건에 명시돼 있습니다. 참고 임금: Job Bank 기준 노바스코샤 중간값 시급 $40.84입니다.",
+ "Employers: Nova Scotia Correctional Services (community corrections — Probation Officer) and the Correctional Service of Canada (federal — Parole Officer).": "고용 기관: 노바스코샤 교정청(지역사회 교정 — 보호관찰관)과 캐나다 교정청(연방 — 가석방 담당관).",
+ "Job Bank (NOC 41311) states the employment requirement plainly: a bachelor's degree in social work, criminology, psychology, sociology or a related social science. Some positions may ask for a master's. It is not a licensed occupation.": "Job Bank(NOC 41311)는 채용 요건을 분명히 밝힙니다: 사회복지·범죄학·심리학·사회학 또는 관련 사회과학 학사 학위. 일부 자리는 석사를 요구할 수 있습니다. 면허 직종은 아닙니다.",
+ "The work: supervising people on probation or parole, writing court reports, assessing risk, and connecting clients to rehabilitation programs.": "업무: 보호관찰·가석방 대상자 감독, 법원 보고서 작성, 위험 평가, 재활 프로그램 연결.",
+ "French is an asset for federal CSC hiring. Writing matters — reports are a large part of the job, so English grades carry real weight.": "프랑스어는 연방 CSC 채용에서 자산이 됩니다. 보고서가 업무의 큰 부분이라 글쓰기가 중요하고, 영어 성적이 실제로 무게를 가집니다.",
+ "Safe": "안정",
+ "Match": "적정",
+ "Reach": "도전",
+ "Not judged numerically": "숫자로 판정하지 않음",
+ "Your Grade 12 average": "내 12학년 평균",
+ "Details": "상세",
+ "Note: ": "참고: ",
+ "How long:": "기간:",
+ "How the lights work — 5 or more points above the published minimum: Safe. At or above the minimum, but less than 5 points above: Match. Below the minimum, or inside a competitive range: Reach. Programs that publish a range (for example 75–80%) are compared against the top of the range. This is a simple comparison against official published figures — it does not guarantee admission.": "신호등 기준 — 공개 최소 기준보다 5점 이상 높으면 안정, 최소 기준 이상이지만 5점 미만이면 적정, 최소 기준 미만이거나 경쟁 구간 안에 있으면 도전입니다. 범위를 공개한 프로그램(예: 75–80%)은 범위의 상단과 비교합니다. 공식 공개 수치와의 단순 비교일 뿐, 합격을 보장하지 않습니다."
+};
+var LANG = "en";
+try { LANG = localStorage.getItem("pf-lang") || "en"; } catch (e) {}
+var currentView = null;
+function tr(s) { return (LANG === "ko" && PF_KO[s]) ? PF_KO[s] : s; }
+function applyStaticLang() {
+  document.documentElement.lang = (LANG === "ko") ? "ko" : "en";
+  document.title = (LANG === "ko")
+    ? "PathFinder Canada — 캐나다 대학 전공·진로 비교"
+    : "PathFinder Canada — University programs, compared plainly";
+  var els = document.querySelectorAll("[data-ko]");
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    if (el.getAttribute("data-en") === null) el.setAttribute("data-en", el.textContent);
+    el.textContent = (LANG === "ko") ? el.getAttribute("data-ko") : el.getAttribute("data-en");
+  }
+  document.getElementById("btn-lang").textContent =
+    (LANG === "ko") ? "View in English" : "한국어로 보기";
+  document.getElementById("btn-pdf").innerHTML =
+    (LANG === "ko") ? "&#10515; PDF로 저장" : "&#10515; Save as PDF";
+}
+function toggleLang() {
+  LANG = (LANG === "en") ? "ko" : "en";
+  try { localStorage.setItem("pf-lang", LANG); } catch (e) {}
+  applyStaticLang();
+  if (currentView) {
+    var inp = document.getElementById("myAvg");
+    var saved = inp ? inp.value : null;
+    if (currentView.kind === "major") showMajor(currentView.id);
+    else showJob(currentView.id);
+    if (saved !== null) {
+      var inp2 = document.getElementById("myAvg");
+      if (inp2) { inp2.value = saved; applyAvg(); }
+    }
+  }
+}
+window.addEventListener("beforeprint", function () {
+  var ds = document.querySelectorAll("details");
+  for (var i = 0; i < ds.length; i++) {
+    ds[i].setAttribute("data-was-open", ds[i].open ? "1" : "");
+    ds[i].open = true;
+  }
+  var pd = document.getElementById("print-date");
+  if (pd) pd.textContent = (LANG === "ko" ? "생성일: " : "Generated: ") +
+    new Date().toLocaleDateString(LANG === "ko" ? "ko-KR" : "en-CA");
+});
+window.addEventListener("afterprint", function () {
+  var ds = document.querySelectorAll("details");
+  for (var i = 0; i < ds.length; i++) {
+    ds[i].open = ds[i].getAttribute("data-was-open") === "1";
+  }
+});
+</script>
+
 <script>
 /* ==================== LOGIC ==================== */
 
@@ -512,11 +743,11 @@ function esc(s) {
 }
 
 function factHtml(f) {
-  return '<div><span class="k">' + esc(f[0]) + "</span>" + esc(f[1]) + "</div>";
+  return '<div><span class="k">' + esc(tr(f[0])) + "</span>" + esc(tr(f[1])) + "</div>";
 }
 
 function detailHtml(d) {
-  return '<p><span class="k">' + esc(d[0]) + "</span> " + esc(d[1]) + "</p>";
+  return '<p><span class="k">' + esc(tr(d[0])) + "</span> " + esc(tr(d[1])) + "</p>";
 }
 
 function cardHtml(s) {
@@ -528,13 +759,13 @@ function cardHtml(s) {
     h += '<span class="verdict gray" id="verdict-' + s.id + '"></span>';
   }
   if (s.badge) {
-    h += '<span class="badge">' + esc(s.badge) + "</span>";
+    h += '<span class="badge">' + esc(tr(s.badge)) + "</span>";
   }
   h += "</div>";
   h += '<div class="facts">' + s.facts.map(factHtml).join("") + "</div>";
-  h += '<p class="feature">' + esc(s.feature) + "</p>";
-  if (s.note) h += '<p class="small-note">Note: ' + esc(s.note) + "</p>";
-  h += "<details><summary>Details</summary><div class=\"body\">";
+  h += '<p class="feature">' + esc(tr(s.feature)) + "</p>";
+  if (s.note) h += '<p class="small-note">' + esc(tr("Note: ")) + esc(tr(s.note)) + "</p>";
+  h += "<details><summary>" + esc(tr("Details")) + "</summary><div class=\"body\">";
   h += s.details.map(detailHtml).join("");
   h += "</div></details></div>";
   return h;
@@ -543,34 +774,38 @@ function cardHtml(s) {
 function renderMajor(m) {
   var h = "";
   /* 1. Verdict box */
-  h += '<section class="verdict-box"><div class="big">' + esc(m.top3.title) + "</div><ul>";
+  h += '<section class="verdict-box"><div class="big">' + esc(tr(m.top3.title)) + "</div><ul>";
   for (var i = 0; i < m.top3.picks.length; i++) {
-    h += "<li><b>" + esc(m.top3.picks[i].school) + "</b> — " + esc(m.top3.picks[i].why) + "</li>";
+    h += "<li><b>" + esc(m.top3.picks[i].school) + "</b> — " + esc(tr(m.top3.picks[i].why)) + "</li>";
   }
   h += "</ul></section>";
   /* 2. Average input + signal lights */
   h += '<section class="avg-box"><div class="avg-row">';
-  h += '<label for="myAvg">Your Grade 12 average</label>';
+  h += '<label for="myAvg">' + esc(tr("Your Grade 12 average")) + '</label>';
   h += '<input type="number" id="myAvg" value="' + esc(m.top3.basis) + '" min="0" max="100" step="0.1" inputmode="decimal" oninput="applyAvg()">';
   h += '<span class="unit">%</span></div>';
   h += '<div class="legend">'
-     + '<span><span class="dot green"></span>Safe</span>'
-     + '<span><span class="dot yellow"></span>Match</span>'
-     + '<span><span class="dot red"></span>Reach</span>'
-     + '<span><span class="dot gray"></span>Not judged numerically</span></div>';
-  h += '<p class="rule-note">How the lights work — 5 or more points above the published minimum: Safe. At or above the minimum, but less than 5 points above: Match. Below the minimum, or inside a competitive range: Reach. Programs that publish a range (for example 75–80%) are compared against the top of the range. This is a simple comparison against official published figures — it does not guarantee admission.</p>';
+     + '<span><span class="dot green"></span>' + esc(tr("Safe")) + '</span>'
+     + '<span><span class="dot yellow"></span>' + esc(tr("Match")) + '</span>'
+     + '<span><span class="dot red"></span>' + esc(tr("Reach")) + '</span>'
+     + '<span><span class="dot gray"></span>' + esc(tr("Not judged numerically")) + '</span></div>';
+  h += '<p class="rule-note">' + esc(tr("How the lights work — 5 or more points above the published minimum: Safe. At or above the minimum, but less than 5 points above: Match. Below the minimum, or inside a competitive range: Reach. Programs that publish a range (for example 75–80%) are compared against the top of the range. This is a simple comparison against official published figures — it does not guarantee admission.")) + '</p>';
   h += "</section>";
   /* 3. School cards */
-  h += "<section><h2>All " + m.schools.length + " universities</h2>";
+  h += (LANG === "ko")
+     ? "<section><h2>전체 " + m.schools.length + "개 대학</h2>"
+     : "<section><h2>All " + m.schools.length + " universities</h2>";
   h += m.schools.map(cardHtml).join("");
-  h += '<p class="small-note">' + esc(m.feesNote) + "</p></section>";
+  h += '<p class="small-note">' + esc(tr(m.feesNote)) + "</p></section>";
   /* 4. Deadline timeline */
-  h += "<section><h2>Deadline timeline — Fall 2027</h2><div class=\"timeline\">";
+  h += (LANG === "ko")
+     ? "<section><h2>마감 일정 — 2027년 가을</h2><div class=\"timeline\">"
+     : "<section><h2>Deadline timeline — Fall 2027</h2><div class=\"timeline\">";
   for (var j = 0; j < m.timeline.length; j++) {
     var t = m.timeline[j];
-    h += '<div class="tl-item"><div class="tl-date">' + esc(t.date) + "</div>"
-       + '<div class="tl-schools">' + esc(t.schools) + "</div>"
-       + '<div class="tl-note">' + esc(t.note) + "</div></div>";
+    h += '<div class="tl-item"><div class="tl-date">' + esc(tr(t.date)) + "</div>"
+       + '<div class="tl-schools">' + esc(tr(t.schools)) + "</div>"
+       + '<div class="tl-note">' + esc(tr(t.note)) + "</div></div>";
   }
   h += "</div></section>";
   return h;
@@ -578,37 +813,47 @@ function renderMajor(m) {
 
 function renderMajorReport(majorId) {
   var m = MAJORS[majorId];
-  return '<h1 class="report-title">' + esc(m.name) + " — university report</h1>"
-       + '<p class="report-lead">' + esc(m.audienceLine) + "</p>"
+  return '<h1 class="report-title">' + esc(tr(m.name)) +
+       ((LANG === "ko") ? " — 대학 리포트</h1>" : " — university report</h1>")
+       + '<p class="report-lead">' + esc(tr(m.audienceLine)) + "</p>"
        + renderMajor(m);
 }
 
 function renderJobReport(jobId) {
   var j = JOBS[jobId];
   var m = MAJORS[j.major];
-  var h = '<h1 class="report-title">' + esc(j.name) + " — the backwards pathway</h1>";
-  h += '<p class="report-lead">Start from the job, then walk back: the qualification, the degree, and what to take in high school.</p>';
+  var h = '<h1 class="report-title">' + esc(tr(j.name)) +
+    ((LANG === "ko") ? " — 직업에서 거꾸로 가는 경로</h1>" : " — the backwards pathway</h1>");
+  h += (LANG === "ko")
+    ? '<p class="report-lead">직업에서 출발해 거꾸로 걷습니다: 자격, 학위, 그리고 고등학교에서 들어야 할 것.</p>'
+    : '<p class="report-lead">Start from the job, then walk back: the qualification, the degree, and what to take in high school.</p>';
   h += '<div class="job"><div class="path">';
   for (var i = 0; i < j.steps.length; i++) {
     if (i > 0) h += '<span class="arrow">&#8594;</span>';
-    h += '<span class="step"><span class="step-k">' + esc(j.steps[i][0]) + "</span>" + esc(j.steps[i][1]) + "</span>";
+    h += '<span class="step"><span class="step-k">' + esc(tr(j.steps[i][0])) + "</span>" + esc(tr(j.steps[i][1])) + "</span>";
   }
   h += "</div>";
-  h += '<p class="path-note">' + esc(j.note) + "</p>";
-  h += '<p class="path-note"><b>How long:</b> ' + esc(j.timelineNote) + "</p>";
+  h += '<p class="path-note">' + esc(tr(j.note)) + "</p>";
+  h += '<p class="path-note"><b>' + esc(tr("How long:")) + '</b> ' + esc(tr(j.timelineNote)) + "</p>";
   h += '<ul class="job-details">';
   for (var k = 0; k < j.details.length; k++) {
-    h += "<li>" + esc(j.details[k]) + "</li>";
+    h += "<li>" + esc(tr(j.details[k])) + "</li>";
   }
   h += "</ul></div>";
-  h += '<h2 class="connect-head">The connected major: ' + esc(m.name) + "</h2>";
-  h += '<p class="connect-sub">This job connects to the ' + esc(m.name) + " report below — the same averages, deadlines and fees, from official university pages.</p>";
+  h += (LANG === "ko")
+    ? '<h2 class="connect-head">연결된 전공: ' + esc(tr(m.name)) + "</h2>"
+    : '<h2 class="connect-head">The connected major: ' + esc(m.name) + "</h2>";
+  h += (LANG === "ko")
+    ? '<p class="connect-sub">이 직업은 아래 ' + esc(tr(m.name)) + " 리포트와 연결됩니다 — 대학 공식 페이지에서 가져온 같은 평균, 마감일, 수수료입니다.</p>"
+    : '<p class="connect-sub">This job connects to the ' + esc(m.name) + " report below — the same averages, deadlines and fees, from official university pages.</p>";
   h += renderMajor(m);
   return h;
 }
 
-function setReport(html, majorId) {
+function setReport(html, majorId, view) {
   currentMajor = MAJORS[majorId];
+  currentView = view || null;
+  document.getElementById("btn-pdf").style.display = "inline-block";
   document.getElementById("view-home").style.display = "none";
   document.getElementById("view-report").style.display = "block";
   document.getElementById("report-content").innerHTML = html;
@@ -616,10 +861,12 @@ function setReport(html, majorId) {
   window.scrollTo(0, 0);
 }
 
-function showMajor(majorId) { setReport(renderMajorReport(majorId), majorId); }
-function showJob(jobId) { setReport(renderJobReport(jobId), JOBS[jobId].major); }
+function showMajor(majorId) { setReport(renderMajorReport(majorId), majorId, {kind: "major", id: majorId}); }
+function showJob(jobId) { setReport(renderJobReport(jobId), JOBS[jobId].major, {kind: "job", id: jobId}); }
 
 function showHome() {
+  currentView = null;
+  document.getElementById("btn-pdf").style.display = "none";
   document.getElementById("view-report").style.display = "none";
   document.getElementById("view-home").style.display = "block";
   window.scrollTo(0, 0);
@@ -646,10 +893,14 @@ function applyAvg() {
     if (r) {
       dot.className = "dot " + r;
       verdict.className = "verdict " + r;
-      verdict.textContent = LABELS[r];
+      verdict.textContent = tr(LABELS[r]);
     }
   }
 }
+</script>
+<script>
+applyStaticLang();
+if (LANG === "ko") { /* static texts were swapped by applyStaticLang */ }
 </script>
 <div id="ns-back-pill" style="position:fixed;left:14px;bottom:14px;z-index:80;display:flex;gap:8px"><button type="button" aria-label="Go back" onclick="if(history.length>1){history.back()}else{location.href='https://nspros.ca/account'}" style="background:#fff;color:#1c2420;border:1px solid rgba(28,36,32,.25);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)">← Back</button><a href="https://nspros.ca/account" aria-label="Go to my account" style="background:#fff;color:#1c2420;border:1px solid rgba(28,36,32,.25);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)">⌂ Home</a></div>
 </body>
