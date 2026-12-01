@@ -255,7 +255,7 @@ var MAJORS = {
         rule: { type: "min", value: 75 }, badge: null,
         facts: [
           ["Minimum average", "75% (Faculty of Social Sciences)"],
-          ["Deadline", "Jan 15, 2027 (OUAC equal consideration)"],
+          ["Deadline", "Jun 1, 2027 (recommended by Jan 15, 2027)"],
           ["Fee", "Included in OUAC base fee"]
         ],
         feature: "French Immersion stream available · one of the world's largest criminology departments",
@@ -263,21 +263,21 @@ var MAJORS = {
         details: [
           ["Program", "Honours BSocSc in Criminology, Faculty of Social Sciences. Offered in English and French."],
           ["Required courses", "English or Français (senior level). No other specified prerequisites published."],
-          ["How to apply", "Through OUAC. The final deadline for out-of-province applicants is not available yet; Jan 15, 2027 is the equal-consideration date."],
+          ["How to apply", "Through OUAC. uOttawa recommends applying by Jan 15, 2027; the final application deadline for Canadian applicants is Jun 1, 2027, with documents due Jun 15, 2027."],
           ["Good to know", "French Immersion stream is officially listed for this program. In third year, students choose a Course, Field Placement (CGPA 6.0+) or Research (CGPA 7.0+) concentration. The Walls to Bridges courses bring students and incarcerated learners together, and the Ottawa location means federal institutions nearby."],
           ["Tuition (domestic, per year)", "Not available yet"]
         ]
       },
       {
         id: "carleton", name: "Carleton University",
-        rule: { type: "min", value: 70 }, badge: null,
+        rule: { type: "min", value: 75 }, badge: null,
         facts: [
-          ["Minimum average", "70% (general university minimum)"],
+          ["Minimum average", "75% (Arts BA minimum cut-off)"],
           ["Deadline", "Jan 15, 2027 (OUAC equal consideration) · general Jun 1, 2027"],
           ["Fee", "Included in OUAC base fee"]
         ],
         feature: "Ottawa — federal and justice institutions nearby · field placement available",
-        note: "Lights use the general 70% minimum — Carleton does not publish a criminology-specific cutoff, and the university notes the program cutoff may be higher than the general minimum.",
+        note: "Lights use the 75% Arts (BA) minimum cut-off — Carleton does not publish a separate criminology-specific cutoff, and the overall average required is set each year, so the real cutoff may be higher.",
         details: [
           ["Program", "BA (Honours) Criminology and Criminal Justice, Institute of Criminology and Criminal Justice."],
           ["Required courses", "No program-specific prerequisites published — admission is assessed on the high school diploma and Grade 12 academic average."],
@@ -309,7 +309,7 @@ var MAJORS = {
         rule: { type: "range", lo: 75, hi: 80 }, badge: null,
         facts: [
           ["Published range", "75–80% (minimum 70%)"],
-          ["Deadline", "Jan 15, 2027 (OUAC equal consideration)"],
+          ["Deadline", "Feb 1, 2027 (guaranteed consideration)"],
           ["Fee", "Included in OUAC base fee"]
         ],
         feature: "Grades-only admission · 5-year co-op option",
@@ -317,7 +317,7 @@ var MAJORS = {
         details: [
           ["Program", "BA (Honours) Criminology, Faculty of Arts."],
           ["Required courses", "Grade 12 English, minimum 70%. No other specified subjects published."],
-          ["How to apply", "Through OUAC. The university's own final deadline is not available yet."],
+          ["How to apply", "Through OUAC. TMU's guaranteed-consideration date for Fall 2027 is Feb 1, 2027 — complete applications received by that date receive equal consideration."],
           ["Good to know", "Admission is grades-only — no supplementary application. A 5-year co-op option is offered, and the campus is in downtown Toronto."],
           ["Tuition (domestic, per year)", "Not available yet"]
         ]
@@ -382,8 +382,8 @@ var MAJORS = {
         rule: null, badge: "Competitive average not published",
         facts: [
           ["Minimum average", "Competitive average not published"],
-          ["Deadline", "Jan 31, 2027 (documents Feb 7, 2027)"],
-          ["Fee", "$84.25 via EducationPlannerBC (domestic)"]
+          ["Deadline", "Jan 31, 2027 (documents Feb 28, 2027)"],
+          ["Fee", "$86 via EducationPlannerBC (domestic)"]
         ],
         feature: "One of Canada's oldest and largest criminology schools · publishes a Nova Scotia-specific requirements page",
         note: "SFU does not publish a competitive average, so this card is not judged numerically. Check the requirements in the details below.",
@@ -397,11 +397,14 @@ var MAJORS = {
     ],
     timeline: [
       { date: "Jan 15, 2027",
-        schools: "University of Ottawa · Carleton University · Toronto Metropolitan University · Wilfrid Laurier University · University of Toronto",
-        note: "OUAC equal-consideration date — the safe target for all five." },
+        schools: "Carleton University · Wilfrid Laurier University · University of Toronto · University of Ottawa (recommended)",
+        note: "OUAC equal-consideration date — the safe target. uOttawa recommends applying by this date; its final deadline is Jun 1, 2027." },
       { date: "Jan 31, 2027",
         schools: "Simon Fraser University",
-        note: "Application deadline; documents are due Feb 7, 2027. The earliest deadline of the eight." },
+        note: "Application deadline; documents are due Feb 28, 2027. The earliest deadline of the eight." },
+      { date: "Feb 1, 2027",
+        schools: "Toronto Metropolitan University",
+        note: "TMU's guaranteed-consideration date — complete applications received by this date receive equal consideration." },
       { date: "Mar 1, 2027",
         schools: "University of Alberta",
         note: "Date as published on the university's official page." },
@@ -409,10 +412,10 @@ var MAJORS = {
         schools: "York University",
         note: "Out-of-province high school deadline. Programs may close earlier if they fill." },
       { date: "Jun 1, 2027",
-        schools: "Carleton University (general deadline)",
-        note: "For applicants whose transcripts are issued in Canada or the US. Equal consideration is Jan 15." },
+        schools: "Carleton University (general deadline) · University of Ottawa (final deadline)",
+        note: "Carleton: for applicants whose transcripts are issued in Canada or the US; equal consideration is Jan 15. uOttawa: documents due Jun 15, 2027." },
       { date: "Not available yet",
-        schools: "uOttawa final out-of-province deadline · TMU final deadline · Laurier final deadline",
+        schools: "Laurier final deadline",
         note: "Not confirmed on official pages — plan around the equal-consideration dates above." }
     ]
   }
@@ -515,15 +518,16 @@ var PF_KO = {
  "Required courses": "필수 과목",
  "English or Français (senior level). No other specified prerequisites published.": "영어 또는 프랑스어(고급 과정). 그 외 지정된 필수 과목은 공개돼 있지 않습니다.",
  "How to apply": "지원 방법",
- "Through OUAC. The final deadline for out-of-province applicants is not available yet; Jan 15, 2027 is the equal-consideration date.": "OUAC로 지원합니다. 타주 지원자의 최종 마감일은 아직 공개되지 않았고, 2027년 1월 15일이 동등 심사 기준일입니다.",
+ "Through OUAC. uOttawa recommends applying by Jan 15, 2027; the final application deadline for Canadian applicants is Jun 1, 2027, with documents due Jun 15, 2027.": "OUAC로 지원합니다. uOttawa는 2027년 1월 15일까지 지원을 권장하며, 캐나다 지원자의 최종 지원 마감일은 2027년 6월 1일, 서류 마감은 2027년 6월 15일입니다.",
+ "Jun 1, 2027 (recommended by Jan 15, 2027)": "2027년 6월 1일 (1월 15일까지 지원 권장)",
  "Good to know": "참고",
  "French Immersion stream is officially listed for this program. In third year, students choose a Course, Field Placement (CGPA 6.0+) or Research (CGPA 7.0+) concentration. The Walls to Bridges courses bring students and incarcerated learners together, and the Ottawa location means federal institutions nearby.": "프랑스어 이머전 과정이 이 프로그램에 공식 등재돼 있습니다. 3학년에는 교과 과정, 현장 실습(CGPA 6.0 이상), 연구(CGPA 7.0 이상) 중 집중 과정을 선택합니다. Walls to Bridges 수업은 학생과 수감 중인 학습자가 함께 공부하고, 오타와라는 위치 덕에 연방 기관이 가깝습니다.",
  "Tuition (domestic, per year)": "등록금 (국내 학생, 연)",
  "Not available yet": "아직 공개 안 됨",
- "70% (general university minimum)": "70% (대학 전체 최소 기준)",
+ "75% (Arts BA minimum cut-off)": "75% (문학사(BA) 최소 컷오프)",
  "Jan 15, 2027 (OUAC equal consideration) · general Jun 1, 2027": "2027년 1월 15일 (OUAC 동등 심사) · 일반 마감 2027년 6월 1일",
  "Ottawa — federal and justice institutions nearby · field placement available": "오타와 — 연방·사법 기관이 가까움 · 현장 실습 가능",
- "Lights use the general 70% minimum — Carleton does not publish a criminology-specific cutoff, and the university notes the program cutoff may be higher than the general minimum.": "신호등은 대학 전체 최소 기준 70%를 사용합니다 — Carleton은 범죄학과만의 컷오프를 공개하지 않으며, 프로그램 컷오프가 전체 최소 기준보다 높을 수 있다고 대학이 밝히고 있습니다.",
+ "Lights use the 75% Arts (BA) minimum cut-off — Carleton does not publish a separate criminology-specific cutoff, and the overall average required is set each year, so the real cutoff may be higher.": "신호등은 문학사(BA) 최소 컷오프 75%를 사용합니다 — Carleton은 범죄학과만의 별도 컷오프를 공개하지 않으며, 실제 필요 평균은 해마다 정해지므로 실제 컷오프는 더 높을 수 있습니다.",
  "BA (Honours) Criminology and Criminal Justice, Institute of Criminology and Criminal Justice.": "범죄학·형사사법 우등 문학사(BA), 범죄학·형사사법 연구소 소속.",
  "No program-specific prerequisites published — admission is assessed on the high school diploma and Grade 12 academic average.": "프로그램별 필수 과목은 공개돼 있지 않습니다 — 고등학교 졸업장과 12학년 학업 평균으로 심사합니다.",
  "Through OUAC. The general deadline for applicants whose transcripts are issued in Canada or the US is Jun 1, 2027.": "OUAC로 지원합니다. 성적표가 캐나다 또는 미국에서 발급되는 지원자의 일반 마감일은 2027년 6월 1일입니다.",
@@ -568,8 +572,10 @@ var PF_KO = {
  "Directly through the university's own application portal — separate from OUAC. The application fee is not available yet.": "대학 자체 지원 포털로 직접 지원합니다 — OUAC와 별개입니다. 지원 수수료는 아직 공개되지 않았습니다.",
  "Recent high school admission averages for this program have run in the high 80s to low 90s — the highest range of the eight. A Field Placement Stream is offered.": "이 프로그램의 최근 고교 입학 평균은 80%대 후반에서 90%대 초반으로, 여덟 곳 중 가장 높은 구간입니다. 현장 실습 스트림이 있습니다.",
  "Competitive average not published": "경쟁 평균 미공개",
- "Jan 31, 2027 (documents Feb 7, 2027)": "2027년 1월 31일 (서류 마감 2027년 2월 7일)",
- "$84.25 via EducationPlannerBC (domestic)": "EducationPlannerBC 수수료 $84.25 (국내 학생)",
+ "Jan 31, 2027 (documents Feb 28, 2027)": "2027년 1월 31일 (서류 마감 2027년 2월 28일)",
+ "$86 via EducationPlannerBC (domestic)": "EducationPlannerBC 수수료 $86 (국내 학생)",
+ "Feb 1, 2027 (guaranteed consideration)": "2027년 2월 1일 (보장 심사 기준일)",
+ "Through OUAC. TMU's guaranteed-consideration date for Fall 2027 is Feb 1, 2027 — complete applications received by that date receive equal consideration.": "OUAC로 지원합니다. TMU의 2027년 가을 보장 심사 기준일은 2027년 2월 1일이며, 그날까지 접수된 완비된 지원서는 동등하게 심사됩니다.",
  "One of Canada's oldest and largest criminology schools · publishes a Nova Scotia-specific requirements page": "캐나다에서 가장 오래되고 큰 범죄학 스쿨 중 하나 · 노바스코샤 전용 요건 페이지 공개",
  "SFU does not publish a competitive average, so this card is not judged numerically. Check the requirements in the details below.": "SFU는 경쟁 평균을 공개하지 않아 이 카드는 숫자로 판정하지 않습니다. 아래 상세에서 요건을 확인하세요.",
  "Criminology (BA), Faculty of Arts and Social Sciences, Burnaby campus.": "범죄학(문학사), 인문사회과학부, 버나비 캠퍼스.",
@@ -577,16 +583,19 @@ var PF_KO = {
  "A minimum of 5 approved Grade 12 courses including English 12, with English at a minimum of 70%. Admission reviews both Grade 11 and Grade 12.": "영어 12를 포함해 승인된 12학년 과목 최소 5개, 영어는 최소 70%. 심사는 11학년과 12학년을 모두 봅니다.",
  "Through EducationPlannerBC — a completely separate system from OUAC, so you need a second account and profile. That profile can be reused for other BC universities.": "EducationPlannerBC로 지원합니다 — OUAC와 완전히 별개인 시스템이라 두 번째 계정과 프로필이 필요합니다. 그 프로필은 다른 BC 대학에도 재사용할 수 있습니다.",
  "Jan 15, 2027": "2027년 1월 15일",
- "OUAC equal-consideration date — the safe target for all five.": "OUAC 동등 심사 기준일 — 다섯 곳 모두의 안전한 목표일입니다.",
+ "OUAC equal-consideration date — the safe target. uOttawa recommends applying by this date; its final deadline is Jun 1, 2027.": "OUAC 동등 심사 기준일 — 안전한 목표일입니다. uOttawa는 이날까지 지원을 권장하며, 최종 마감은 2027년 6월 1일입니다.",
  "Jan 31, 2027": "2027년 1월 31일",
- "Application deadline; documents are due Feb 7, 2027. The earliest deadline of the eight.": "지원 마감일이며 서류는 2027년 2월 7일까지입니다. 여덟 곳 중 가장 빠른 마감입니다.",
+ "Application deadline; documents are due Feb 28, 2027. The earliest deadline of the eight.": "지원 마감일이며 서류는 2027년 2월 28일까지입니다. 여덟 곳 중 가장 빠른 마감입니다.",
+ "Feb 1, 2027": "2027년 2월 1일",
+ "TMU's guaranteed-consideration date — complete applications received by this date receive equal consideration.": "TMU 보장 심사 기준일 — 이날까지 접수된 완비된 지원서는 동등하게 심사됩니다.",
  "Date as published on the university's official page.": "대학 공식 페이지에 공개된 날짜입니다.",
  "Mar 24, 2027": "2027년 3월 24일",
  "Out-of-province high school deadline. Programs may close earlier if they fill.": "타주 고교생 마감일입니다. 프로그램이 차면 더 일찍 마감될 수 있습니다.",
  "Jun 1, 2027": "2027년 6월 1일",
  "Carleton University (general deadline)": "Carleton University (일반 마감)",
- "For applicants whose transcripts are issued in Canada or the US. Equal consideration is Jan 15.": "성적표가 캐나다 또는 미국에서 발급되는 지원자 대상입니다. 동등 심사는 1월 15일입니다.",
- "uOttawa final out-of-province deadline · TMU final deadline · Laurier final deadline": "uOttawa 타주 최종 마감 · TMU 최종 마감 · Laurier 최종 마감",
+ "Carleton University (general deadline) · University of Ottawa (final deadline)": "Carleton University (일반 마감) · University of Ottawa (최종 마감)",
+ "Carleton: for applicants whose transcripts are issued in Canada or the US; equal consideration is Jan 15. uOttawa: documents due Jun 15, 2027.": "Carleton: 성적표가 캐나다 또는 미국에서 발급되는 지원자 대상이며 동등 심사는 1월 15일입니다. uOttawa: 서류 마감은 2027년 6월 15일입니다.",
+ "Laurier final deadline": "Laurier 최종 마감",
  "Not confirmed on official pages — plan around the equal-consideration dates above.": "공식 페이지에서 확인되지 않았습니다 — 위의 동등 심사 기준일로 계획을 잡으세요.",
  "Police Officer": "경찰관",
  "About 1–2 years after high school, counting the hiring process and training — the fastest route to front-line work of the four.": "채용 절차와 훈련까지 포함해 고등학교 졸업 후 약 1–2년 — 네 직업 중 현장 업무까지 가장 빠른 길입니다.",
